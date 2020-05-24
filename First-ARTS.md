@@ -14,3 +14,25 @@ Example:
 
     Because nums[0] + nums[1] = 2 + 7 = 9,
     return [0, 1].
+
+## My solution:
+
+    class Solution {
+    public:
+        vector<int> twoSum(vector<int>& nums, int target) {
+            unordered_map<int, int> nums_index;
+            for (int i = 0; i < nums.size(); ++i)
+                nums_index[nums[i]] = i;
+            
+            for (int i = 0; i < nums.size(); ++i) {
+                int complement = target - nums[i];
+                if (nums_index.find(complement) != nums_index.end() && 
+                    nums_index[complement] != i)
+                    return vector<int>{i, nums_index[complement]};
+            }
+            
+            throw domain_error("can't find two numberssuch that they add up to the target");
+        }
+    };
+
+
